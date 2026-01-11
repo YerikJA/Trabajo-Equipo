@@ -1,0 +1,865 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package edd;
+
+import cjb.ci.CtrlInterfaz;
+import cjb.ci.Mensajes;
+import cjb.ci.Validaciones;
+import java.util.ArrayList;
+import java.util.Date;
+import javax.swing.JDialog;
+import javax.swing.SpinnerDateModel;
+import javax.swing.SpinnerNumberModel;
+
+/**
+ *
+ * @author andri
+ */
+public class VtnInsertaPelicula extends javax.swing.JFrame
+{
+
+    /**
+     * Creates new form VtnInsertaCiudad
+     */
+    public VtnInsertaPelicula()
+    {
+        initComponents();
+        llenarComboBox();
+        formatoHora();
+
+    }
+
+    public void formatoHora()
+    {
+        SpinnerNumberModel mh = new SpinnerNumberModel();
+        SpinnerNumberModel mm = new SpinnerNumberModel();
+
+        mh.setMaximum(23);
+        mh.setMinimum(0);
+        mh.setStepSize(1);
+
+        mm.setMaximum(59);
+        mm.setMinimum(0);
+        mm.setStepSize(1);
+
+        selectorHora.setModel(mh);
+        selectorMinuto.setModel(mm);
+
+    }
+
+    public void llenarComboBox()
+    {
+
+        String arr[] = new String[1];
+        arr = Manipula.despX(VtnP.r, arr, 0);
+
+        if (arr != null)
+        {
+            for (int i = 0; i < arr.length; i++)
+            {
+                ciudad.addItem(arr[i]);
+            }
+        }
+
+    }
+
+    public int[][] distribucionDP(String ciudad, String complejo, String sala)
+    {
+
+        NodoMultiLista x1 = MultiListaDoblementeLigadaCircular.busca(VtnP.r, ciudad);
+        if (x1 != null)
+        {
+            NodoMultiLista x2 = MultiListaDoblementeLigadaCircular.busca(x1.getAbj(), complejo);
+            if (x2 != null)
+            {
+                NodoMultiLista x3 = MultiListaDoblementeLigadaCircular.busca(x2.getAbj(), sala);
+                if (x3 != null)
+                {
+                    if (x3.getObj() instanceof Sala x)
+                    {
+                        int distribucion[][] = new int[x.getNumFilas()][];
+
+                        for (int i = 0; i < distribucion.length; i++)
+                        {
+                            distribucion[i] = new int[x.getNumAsiento()[i]];
+                        }
+
+                        return distribucion;
+
+                    }
+                }
+                Mensajes.error(this, "El problema esta en la sala");
+
+            }
+            Mensajes.error(this, "El problema esta en el complejo");
+        }
+        Mensajes.error(this, "El problema esta en la ciudad");
+        return null;
+    }
+
+    public ArrayList insertaDetallePelicula()
+    {
+
+        ArrayList<DetallePelicula> adp = new ArrayList<>();
+
+        for (int i = 0; i < horariosComboBox.getItemCount(); i++)
+        {
+            DetallePelicula dp = new DetallePelicula(horariosComboBox.getItemAt(i), null, fechaE.getDate());
+            adp.add(dp);
+
+        }
+
+        return adp;
+    }
+
+    public ArrayList setDistribucion(ArrayList<DetallePelicula> dp, String ciudad, String complejo, String sala)
+    {
+
+        int distribucion[][] = null;
+        distribucion = distribucionDP(ciudad, complejo, sala);
+        if (distribucion != null)
+        {
+            if (!dp.isEmpty())
+            {
+                for (int i = 0; i < dp.size(); i++)
+                {
+
+                    dp.get(i).setDistribucion(distribucion);
+                }
+
+            }
+
+        } else
+        {
+
+            Mensajes.error(this, "No se encontró la sala");
+        }
+        return dp;
+
+    }
+
+    public boolean verificaHorarios(String horario)
+    {
+
+        if (horariosComboBox.getItemCount() > 0);
+        {
+            for (int i = 0; i < horariosComboBox.getItemCount(); i++)
+            {
+                if (horariosComboBox.getItemAt(i).equalsIgnoreCase(horario))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public boolean verificaTexto()
+    {
+        if (nombre.getText().isEmpty())
+        {
+            return false;
+        }
+
+        if (ciudad.getSelectedItem() == null)
+        {
+            Mensajes.error(new JDialog(), "No hay ciudaes agregadas");
+            return false;
+
+        }
+        if (complejo.getSelectedItem() == null)
+        {
+            Mensajes.error(new JDialog(), "No hay complejos agregados");
+            return false;
+
+        }
+        if (sala.getSelectedItem() == null)
+        {
+            Mensajes.error(new JDialog(), "No hay salas agregados");
+            return false;
+
+        }
+        return true;
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents()
+    {
+
+        textArea1 = new java.awt.TextArea();
+        jPasswordField1 = new javax.swing.JPasswordField();
+        pnlS = new javax.swing.JPanel();
+        complejo = new javax.swing.JComboBox<>();
+        horariosComboBox = new javax.swing.JComboBox<>();
+        nombre = new javax.swing.JTextField();
+        fechaE = new com.toedter.calendar.JDateChooser();
+        ciudad = new javax.swing.JComboBox<>();
+        sala = new javax.swing.JComboBox<>();
+        etNoFilas = new javax.swing.JLabel();
+        btnAgregar = new javax.swing.JButton();
+        etNoFilas1 = new javax.swing.JLabel();
+        etNoFilas3 = new javax.swing.JLabel();
+        etNoFilas4 = new javax.swing.JLabel();
+        etNoFilas5 = new javax.swing.JLabel();
+        etNoFilas2 = new javax.swing.JLabel();
+        btnAceptar = new javax.swing.JButton();
+        btnCancelar = new javax.swing.JButton();
+        selectorHora = new javax.swing.JSpinner();
+        selectorMinuto = new javax.swing.JSpinner();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        etFondo = new javax.swing.JLabel();
+
+        jPasswordField1.setText("jPasswordField1");
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("INSERTA PELÍCULA");
+        setResizable(false);
+        setType(java.awt.Window.Type.UTILITY);
+
+        pnlS.setBackground(new java.awt.Color(51, 51, 51));
+        pnlS.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createMatteBorder(3, 3, 3, 3, new java.awt.Color(245, 197, 66)), "NUEVA PELÍCULA", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("SansSerif", 1, 22), new java.awt.Color(255, 255, 255))); // NOI18N
+        pnlS.setPreferredSize(new java.awt.Dimension(470, 645));
+        pnlS.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        complejo.setBackground(new java.awt.Color(30, 30, 30));
+        complejo.setFont(new java.awt.Font("SansSerif", 0, 18)); // NOI18N
+        complejo.setForeground(new java.awt.Color(224, 224, 224));
+        complejo.setBorder(javax.swing.BorderFactory.createMatteBorder(2, 2, 2, 2, new java.awt.Color(79, 79, 79)));
+        complejo.setEnabled(false);
+        complejo.addFocusListener(new java.awt.event.FocusAdapter()
+        {
+            public void focusGained(java.awt.event.FocusEvent evt)
+            {
+                complejoFocusGained(evt);
+            }
+        });
+        complejo.addActionListener(new java.awt.event.ActionListener()
+        {
+            public void actionPerformed(java.awt.event.ActionEvent evt)
+            {
+                complejoActionPerformed(evt);
+            }
+        });
+        complejo.addKeyListener(new java.awt.event.KeyAdapter()
+        {
+            public void keyPressed(java.awt.event.KeyEvent evt)
+            {
+                complejoKeyPressed(evt);
+            }
+        });
+        pnlS.add(complejo, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 381, 337, -1));
+
+        horariosComboBox.setBackground(new java.awt.Color(30, 30, 30));
+        horariosComboBox.setFont(new java.awt.Font("SansSerif", 0, 18)); // NOI18N
+        horariosComboBox.setForeground(new java.awt.Color(224, 224, 224));
+        horariosComboBox.setBorder(javax.swing.BorderFactory.createMatteBorder(2, 2, 2, 2, new java.awt.Color(79, 79, 79)));
+        horariosComboBox.setEnabled(false);
+        horariosComboBox.addActionListener(new java.awt.event.ActionListener()
+        {
+            public void actionPerformed(java.awt.event.ActionEvent evt)
+            {
+                horariosComboBoxActionPerformed(evt);
+            }
+        });
+        pnlS.add(horariosComboBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 180, 162, -1));
+
+        nombre.setBackground(new java.awt.Color(30, 30, 30));
+        nombre.setFont(new java.awt.Font("SansSerif", 0, 18)); // NOI18N
+        nombre.setForeground(new java.awt.Color(224, 224, 224));
+        nombre.setHorizontalAlignment(javax.swing.JTextField.LEFT);
+        nombre.setBorder(javax.swing.BorderFactory.createMatteBorder(2, 2, 2, 2, new java.awt.Color(79, 79, 79)));
+        nombre.setPreferredSize(new java.awt.Dimension(32, 32));
+        nombre.addActionListener(new java.awt.event.ActionListener()
+        {
+            public void actionPerformed(java.awt.event.ActionEvent evt)
+            {
+                nombreActionPerformed(evt);
+            }
+        });
+        nombre.addKeyListener(new java.awt.event.KeyAdapter()
+        {
+            public void keyPressed(java.awt.event.KeyEvent evt)
+            {
+                nombreKeyPressed(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt)
+            {
+                nombreKeyTyped(evt);
+            }
+        });
+        pnlS.add(nombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 63, 337, -1));
+
+        fechaE.setBackground(new java.awt.Color(30, 30, 30));
+        fechaE.setBorder(javax.swing.BorderFactory.createMatteBorder(2, 2, 2, 2, new java.awt.Color(79, 79, 79)));
+        fechaE.setForeground(new java.awt.Color(255, 255, 255));
+        fechaE.setEnabled(false);
+        fechaE.setPreferredSize(new java.awt.Dimension(89, 32));
+        fechaE.addMouseListener(new java.awt.event.MouseAdapter()
+        {
+            public void mouseClicked(java.awt.event.MouseEvent evt)
+            {
+                fechaEMouseClicked(evt);
+            }
+            public void mousePressed(java.awt.event.MouseEvent evt)
+            {
+                fechaEMousePressed(evt);
+            }
+        });
+        fechaE.addPropertyChangeListener(new java.beans.PropertyChangeListener()
+        {
+            public void propertyChange(java.beans.PropertyChangeEvent evt)
+            {
+                fechaEPropertyChange(evt);
+            }
+        });
+        fechaE.addKeyListener(new java.awt.event.KeyAdapter()
+        {
+            public void keyPressed(java.awt.event.KeyEvent evt)
+            {
+                fechaEKeyPressed(evt);
+            }
+            public void keyReleased(java.awt.event.KeyEvent evt)
+            {
+                fechaEKeyReleased(evt);
+            }
+        });
+        pnlS.add(fechaE, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 241, 331, -1));
+
+        ciudad.setBackground(new java.awt.Color(30, 30, 30));
+        ciudad.setFont(new java.awt.Font("SansSerif", 0, 18)); // NOI18N
+        ciudad.setForeground(new java.awt.Color(224, 224, 224));
+        ciudad.setBorder(javax.swing.BorderFactory.createMatteBorder(2, 2, 2, 2, new java.awt.Color(79, 79, 79)));
+        ciudad.setEnabled(false);
+        ciudad.addActionListener(new java.awt.event.ActionListener()
+        {
+            public void actionPerformed(java.awt.event.ActionEvent evt)
+            {
+                ciudadActionPerformed(evt);
+            }
+        });
+        ciudad.addKeyListener(new java.awt.event.KeyAdapter()
+        {
+            public void keyPressed(java.awt.event.KeyEvent evt)
+            {
+                ciudadKeyPressed(evt);
+            }
+        });
+        pnlS.add(ciudad, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 311, 337, -1));
+
+        sala.setBackground(new java.awt.Color(30, 30, 30));
+        sala.setFont(new java.awt.Font("SansSerif", 0, 18)); // NOI18N
+        sala.setForeground(new java.awt.Color(224, 224, 224));
+        sala.setBorder(javax.swing.BorderFactory.createMatteBorder(2, 2, 2, 2, new java.awt.Color(79, 79, 79)));
+        sala.setEnabled(false);
+        sala.addFocusListener(new java.awt.event.FocusAdapter()
+        {
+            public void focusGained(java.awt.event.FocusEvent evt)
+            {
+                salaFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt)
+            {
+                salaFocusLost(evt);
+            }
+        });
+        sala.addActionListener(new java.awt.event.ActionListener()
+        {
+            public void actionPerformed(java.awt.event.ActionEvent evt)
+            {
+                salaActionPerformed(evt);
+            }
+        });
+        sala.addKeyListener(new java.awt.event.KeyAdapter()
+        {
+            public void keyPressed(java.awt.event.KeyEvent evt)
+            {
+                salaKeyPressed(evt);
+            }
+        });
+        pnlS.add(sala, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 451, 337, -1));
+
+        etNoFilas.setFont(new java.awt.Font("SansSerif", 0, 20)); // NOI18N
+        etNoFilas.setForeground(new java.awt.Color(255, 255, 255));
+        etNoFilas.setText("Nombre:");
+        pnlS.add(etNoFilas, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 31, -1, -1));
+
+        btnAgregar.setText("+");
+        btnAgregar.addActionListener(new java.awt.event.ActionListener()
+        {
+            public void actionPerformed(java.awt.event.ActionEvent evt)
+            {
+                btnAgregarActionPerformed(evt);
+            }
+        });
+        btnAgregar.addKeyListener(new java.awt.event.KeyAdapter()
+        {
+            public void keyPressed(java.awt.event.KeyEvent evt)
+            {
+                btnAgregarKeyPressed(evt);
+            }
+        });
+        pnlS.add(btnAgregar, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 180, -1, 32));
+
+        etNoFilas1.setFont(new java.awt.Font("SansSerif", 0, 20)); // NOI18N
+        etNoFilas1.setForeground(new java.awt.Color(255, 255, 255));
+        etNoFilas1.setText("Horario:");
+        pnlS.add(etNoFilas1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, -1, -1));
+
+        etNoFilas3.setFont(new java.awt.Font("SansSerif", 0, 20)); // NOI18N
+        etNoFilas3.setForeground(new java.awt.Color(255, 255, 255));
+        etNoFilas3.setText("Ciudad");
+        pnlS.add(etNoFilas3, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 279, 78, -1));
+
+        etNoFilas4.setFont(new java.awt.Font("SansSerif", 0, 20)); // NOI18N
+        etNoFilas4.setForeground(new java.awt.Color(255, 255, 255));
+        etNoFilas4.setText("Complejo");
+        pnlS.add(etNoFilas4, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 349, 211, -1));
+
+        etNoFilas5.setFont(new java.awt.Font("SansSerif", 0, 20)); // NOI18N
+        etNoFilas5.setForeground(new java.awt.Color(255, 255, 255));
+        etNoFilas5.setText("Sala");
+        pnlS.add(etNoFilas5, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 419, 71, -1));
+
+        etNoFilas2.setFont(new java.awt.Font("SansSerif", 0, 20)); // NOI18N
+        etNoFilas2.setForeground(new java.awt.Color(255, 255, 255));
+        etNoFilas2.setText("Fecha de estreno:");
+        pnlS.add(etNoFilas2, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 209, -1, -1));
+
+        btnAceptar.setBackground(new java.awt.Color(128, 0, 0));
+        btnAceptar.setFont(new java.awt.Font("Verdana", 1, 20)); // NOI18N
+        btnAceptar.setForeground(new java.awt.Color(255, 215, 0));
+        btnAceptar.setText("Aceptar");
+        btnAceptar.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 215, 0), 5, true));
+        btnAceptar.setEnabled(false);
+        btnAceptar.setMaximumSize(new java.awt.Dimension(130, 40));
+        btnAceptar.setMinimumSize(new java.awt.Dimension(130, 40));
+        btnAceptar.setPreferredSize(new java.awt.Dimension(130, 40));
+        btnAceptar.addActionListener(new java.awt.event.ActionListener()
+        {
+            public void actionPerformed(java.awt.event.ActionEvent evt)
+            {
+                btnAceptarActionPerformed(evt);
+            }
+        });
+        btnAceptar.addKeyListener(new java.awt.event.KeyAdapter()
+        {
+            public void keyPressed(java.awt.event.KeyEvent evt)
+            {
+                btnAceptarKeyPressed(evt);
+            }
+        });
+        pnlS.add(btnAceptar, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 489, 337, 34));
+
+        btnCancelar.setBackground(new java.awt.Color(36, 42, 56));
+        btnCancelar.setFont(new java.awt.Font("Verdana", 1, 20)); // NOI18N
+        btnCancelar.setForeground(new java.awt.Color(224, 224, 224));
+        btnCancelar.setText("Cancelar");
+        btnCancelar.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(79, 79, 79), 5, true));
+        btnCancelar.setMaximumSize(new java.awt.Dimension(130, 40));
+        btnCancelar.setMinimumSize(new java.awt.Dimension(130, 40));
+        btnCancelar.setPreferredSize(new java.awt.Dimension(130, 40));
+        btnCancelar.addActionListener(new java.awt.event.ActionListener()
+        {
+            public void actionPerformed(java.awt.event.ActionEvent evt)
+            {
+                btnCancelarActionPerformed(evt);
+            }
+        });
+        pnlS.add(btnCancelar, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 529, 337, 32));
+
+        selectorHora.setFont(new java.awt.Font("SansSerif", 0, 18)); // NOI18N
+        selectorHora.addKeyListener(new java.awt.event.KeyAdapter()
+        {
+            public void keyPressed(java.awt.event.KeyEvent evt)
+            {
+                selectorHoraKeyPressed(evt);
+            }
+        });
+        pnlS.add(selectorHora, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 130, 100, 30));
+
+        selectorMinuto.setFont(new java.awt.Font("SansSerif", 0, 18)); // NOI18N
+        selectorMinuto.addKeyListener(new java.awt.event.KeyAdapter()
+        {
+            public void keyPressed(java.awt.event.KeyEvent evt)
+            {
+                selectorMinutoKeyPressed(evt);
+            }
+        });
+        pnlS.add(selectorMinuto, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 130, 100, 30));
+
+        jLabel1.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("(Hora)");
+        pnlS.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 110, -1, -1));
+
+        jLabel2.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("(Minuto)");
+        pnlS.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 110, -1, -1));
+
+        etFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/FondoInsertasEliminas.png"))); // NOI18N
+        pnlS.add(etFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 380, 540));
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(pnlS, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(pnlS, javax.swing.GroupLayout.DEFAULT_SIZE, 574, Short.MAX_VALUE)
+        );
+
+        pack();
+        setLocationRelativeTo(null);
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void nombreActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_nombreActionPerformed
+    {//GEN-HEADEREND:event_nombreActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_nombreActionPerformed
+
+    private void btnAceptarActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_btnAceptarActionPerformed
+    {//GEN-HEADEREND:event_btnAceptarActionPerformed
+        if (verificaTexto())
+        {
+            Pelicula p = new Pelicula(nombre.getText(), insertaDetallePelicula(), fechaE.getDate());
+            p.setDetalleP(setDistribucion(p.getDetalleP(), String.valueOf(ciudad.getSelectedItem()), String.valueOf(complejo.getSelectedItem()), String.valueOf(sala.getSelectedItem())));
+            NodoMultiLista n = new NodoMultiLista(p, nombre.getText());
+            String arr[] = new String[4];
+            arr[0] = String.valueOf(ciudad.getSelectedItem());
+            arr[1] = String.valueOf(complejo.getSelectedItem());
+            arr[2] = String.valueOf(sala.getSelectedItem());
+            if (Manipula.verificaDup(Manipula.despX(VtnP.r, arr, 0), nombre.getText()))
+            {
+                VtnP.r = Manipula.insertaVinculado(VtnP.ml, VtnP.th, VtnP.r, arr, 0, n);
+
+                ArrayList<ArrayList<NodoMultiLista>> mat = null;
+                mat = Manipula.buscaPeliculas(nombre.getText(), VtnP.th);
+                if (mat != null)
+                {
+                    for (int i = 0; i < mat.size(); i++)
+                    {
+                        for (int j = 0; j < mat.get(i).size(); j++)
+                        {
+                            System.out.print(mat.get(i).get(j).getEt() + " -> ");
+                        }
+                        System.out.println("");
+                    }
+                    System.out.println(mat.size());
+                }
+
+                Mensajes.exito(this, "Se agregó con éxito la película: " + nombre.getText());
+                btnCancelarActionPerformed(null);
+            } else
+            {
+                Mensajes.error(this, "Película ya existente");
+            }
+        } else
+        {
+            Mensajes.error(this, "Llene el campo de texto");
+        }
+
+    }//GEN-LAST:event_btnAceptarActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_btnCancelarActionPerformed
+    {//GEN-HEADEREND:event_btnCancelarActionPerformed
+        CtrlInterfaz.habilita(false, fechaE, ciudad, complejo, sala, btnAceptar);
+        CtrlInterfaz.limpia(nombre, fechaE, ciudad, complejo, sala);
+        horariosComboBox.removeAllItems();
+        fechaE.setEnabled(false);
+        CtrlInterfaz.cambia(nombre);
+    }//GEN-LAST:event_btnCancelarActionPerformed
+
+    private void nombreKeyTyped(java.awt.event.KeyEvent evt)//GEN-FIRST:event_nombreKeyTyped
+    {//GEN-HEADEREND:event_nombreKeyTyped
+        Validaciones.validaAlfanumerico(evt, 20, nombre.getText());
+    }//GEN-LAST:event_nombreKeyTyped
+
+    private void nombreKeyPressed(java.awt.event.KeyEvent evt)//GEN-FIRST:event_nombreKeyPressed
+    {//GEN-HEADEREND:event_nombreKeyPressed
+        Validaciones.enterCadenaNoVacia(this, evt, nombre, btnAgregar);
+
+    }//GEN-LAST:event_nombreKeyPressed
+
+    private void btnAceptarKeyPressed(java.awt.event.KeyEvent evt)//GEN-FIRST:event_btnAceptarKeyPressed
+    {//GEN-HEADEREND:event_btnAceptarKeyPressed
+        btnAceptarActionPerformed(null);
+    }//GEN-LAST:event_btnAceptarKeyPressed
+
+    private void fechaEKeyPressed(java.awt.event.KeyEvent evt)//GEN-FIRST:event_fechaEKeyPressed
+    {//GEN-HEADEREND:event_fechaEKeyPressed
+
+    }//GEN-LAST:event_fechaEKeyPressed
+
+    private void fechaEPropertyChange(java.beans.PropertyChangeEvent evt)//GEN-FIRST:event_fechaEPropertyChange
+    {//GEN-HEADEREND:event_fechaEPropertyChange
+        if ("date".equals(evt.getPropertyName()))
+        {
+            Date fechaSeleccionada = (Date) evt.getNewValue();
+            if (fechaSeleccionada != null)
+            {
+                CtrlInterfaz.habilita(true, ciudad);
+                CtrlInterfaz.cambia(ciudad);
+            }
+        }
+    }//GEN-LAST:event_fechaEPropertyChange
+
+    private void fechaEKeyReleased(java.awt.event.KeyEvent evt)//GEN-FIRST:event_fechaEKeyReleased
+    {//GEN-HEADEREND:event_fechaEKeyReleased
+
+    }//GEN-LAST:event_fechaEKeyReleased
+
+    private void fechaEMousePressed(java.awt.event.MouseEvent evt)//GEN-FIRST:event_fechaEMousePressed
+    {//GEN-HEADEREND:event_fechaEMousePressed
+
+    }//GEN-LAST:event_fechaEMousePressed
+
+    private void fechaEMouseClicked(java.awt.event.MouseEvent evt)//GEN-FIRST:event_fechaEMouseClicked
+    {//GEN-HEADEREND:event_fechaEMouseClicked
+    }//GEN-LAST:event_fechaEMouseClicked
+
+    private void ciudadActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_ciudadActionPerformed
+    {//GEN-HEADEREND:event_ciudadActionPerformed
+        complejo.removeAllItems();
+        sala.removeAllItems();
+        String c = String.valueOf(ciudad.getSelectedItem());
+        String arr[] = new String[2];
+        arr[0] = c;
+
+        arr = Manipula.despX(VtnP.r, arr, 0);
+
+        if (arr != null)
+        {
+            for (int i = 0; i < arr.length; i++)
+            {
+                complejo.addItem(arr[i]);
+            }
+        }
+        if (ciudad.isEnabled())
+        {
+            CtrlInterfaz.habilita(true, complejo);
+            CtrlInterfaz.cambia(complejo);
+        }
+
+    }//GEN-LAST:event_ciudadActionPerformed
+
+    private void ciudadKeyPressed(java.awt.event.KeyEvent evt)//GEN-FIRST:event_ciudadKeyPressed
+    {//GEN-HEADEREND:event_ciudadKeyPressed
+
+        if (evt.getKeyChar() == '\n')
+        {
+            CtrlInterfaz.cambia(complejo);
+        }
+    }//GEN-LAST:event_ciudadKeyPressed
+
+    private void complejoActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_complejoActionPerformed
+    {//GEN-HEADEREND:event_complejoActionPerformed
+        sala.removeAllItems();
+        CtrlInterfaz.habilita(false, nombre, fechaE, btnAgregar, btnAceptar);
+        if (complejo.getSelectedItem() != null)
+        {
+            String x1 = String.valueOf(ciudad.getSelectedItem());
+            String x2 = String.valueOf(complejo.getSelectedItem());
+            String arr[] = new String[3];
+            arr[0] = x1;
+            arr[1] = x2;
+
+            arr = Manipula.despX(VtnP.r, arr, 0);
+
+            if (arr != null)
+            {
+                for (int i = 0; i < arr.length; i++)
+                {
+                    sala.addItem(arr[i]);
+                }
+                if (complejo.isEnabled())
+                {
+                    CtrlInterfaz.habilita(true, sala);
+                    CtrlInterfaz.cambia(sala);
+                }
+            }
+        }
+    }//GEN-LAST:event_complejoActionPerformed
+
+    private void complejoKeyPressed(java.awt.event.KeyEvent evt)//GEN-FIRST:event_complejoKeyPressed
+    {//GEN-HEADEREND:event_complejoKeyPressed
+        if (evt.getKeyChar() == '\n')
+        {
+            CtrlInterfaz.cambia(sala);
+        }
+
+    }//GEN-LAST:event_complejoKeyPressed
+
+    private void salaActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_salaActionPerformed
+    {//GEN-HEADEREND:event_salaActionPerformed
+        CtrlInterfaz.habilita(false, btnAceptar);
+        if (sala.getSelectedItem() != null)
+        {
+            CtrlInterfaz.habilita(true, nombre, fechaE, btnAgregar);
+
+            if (horariosComboBox.getItemCount() > 0 && fechaE.getDate() != null && !nombre.getText().isEmpty())
+            {
+                CtrlInterfaz.habilita(true, btnAceptar);
+            }
+
+            CtrlInterfaz.cambia(nombre);
+        }
+    }//GEN-LAST:event_salaActionPerformed
+
+    private void salaKeyPressed(java.awt.event.KeyEvent evt)//GEN-FIRST:event_salaKeyPressed
+    {//GEN-HEADEREND:event_salaKeyPressed
+        CtrlInterfaz.habilita(true, btnAceptar);
+        CtrlInterfaz.cambia(btnAceptar);
+    }//GEN-LAST:event_salaKeyPressed
+
+    private void complejoFocusGained(java.awt.event.FocusEvent evt)//GEN-FIRST:event_complejoFocusGained
+    {//GEN-HEADEREND:event_complejoFocusGained
+
+    }//GEN-LAST:event_complejoFocusGained
+
+    private void salaFocusGained(java.awt.event.FocusEvent evt)//GEN-FIRST:event_salaFocusGained
+    {//GEN-HEADEREND:event_salaFocusGained
+
+
+    }//GEN-LAST:event_salaFocusGained
+
+    private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_btnAgregarActionPerformed
+    {//GEN-HEADEREND:event_btnAgregarActionPerformed
+//        if (!horario.getText().equals("") && !verificaHorarios(horario.getText()))
+//        {
+        horariosComboBox.setEnabled(true);
+//            horariosComboBox.addItem(horario.getText());
+        horariosComboBox.addItem(selectorHora.getValue().toString() + ":" + selectorMinuto.getValue().toString());
+//        CtrlInterfaz.limpia(horario);
+//        } else
+//        {
+
+//            Mensajes.error(this, "No es posible agregar el horario");
+        CtrlInterfaz.limpia(selectorHora, selectorMinuto);
+        CtrlInterfaz.cambia(selectorHora);
+        fechaE.setEnabled(true);
+        fechaE.requestFocus();
+//        }
+    }//GEN-LAST:event_btnAgregarActionPerformed
+
+    private void btnAgregarKeyPressed(java.awt.event.KeyEvent evt)//GEN-FIRST:event_btnAgregarKeyPressed
+    {//GEN-HEADEREND:event_btnAgregarKeyPressed
+        if (evt.getKeyChar() == '\n')
+        {
+            btnAgregarActionPerformed(null);
+
+        }
+    }//GEN-LAST:event_btnAgregarKeyPressed
+
+    private void salaFocusLost(java.awt.event.FocusEvent evt)//GEN-FIRST:event_salaFocusLost
+    {//GEN-HEADEREND:event_salaFocusLost
+        // TODO add your handling code here:
+    }//GEN-LAST:event_salaFocusLost
+
+    private void horariosComboBoxActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_horariosComboBoxActionPerformed
+    {//GEN-HEADEREND:event_horariosComboBoxActionPerformed
+
+    }//GEN-LAST:event_horariosComboBoxActionPerformed
+
+    private void selectorHoraKeyPressed(java.awt.event.KeyEvent evt)//GEN-FIRST:event_selectorHoraKeyPressed
+    {//GEN-HEADEREND:event_selectorHoraKeyPressed
+        CtrlInterfaz.cambia(selectorMinuto);
+    }//GEN-LAST:event_selectorHoraKeyPressed
+
+    private void selectorMinutoKeyPressed(java.awt.event.KeyEvent evt)//GEN-FIRST:event_selectorMinutoKeyPressed
+    {//GEN-HEADEREND:event_selectorMinutoKeyPressed
+        CtrlInterfaz.cambia(btnAgregar);
+    }//GEN-LAST:event_selectorMinutoKeyPressed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[])
+    {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try
+        {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels())
+            {
+                if ("Nimbus".equals(info.getName()))
+                {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+
+                }
+            }
+        } catch (ClassNotFoundException ex)
+        {
+            java.util.logging.Logger.getLogger(VtnInsertaPelicula.class
+                    .getName()).log(java.util.logging.Level.SEVERE, null, ex);
+
+        } catch (InstantiationException ex)
+        {
+            java.util.logging.Logger.getLogger(VtnInsertaPelicula.class
+                    .getName()).log(java.util.logging.Level.SEVERE, null, ex);
+
+        } catch (IllegalAccessException ex)
+        {
+            java.util.logging.Logger.getLogger(VtnInsertaPelicula.class
+                    .getName()).log(java.util.logging.Level.SEVERE, null, ex);
+
+        } catch (javax.swing.UnsupportedLookAndFeelException ex)
+        {
+            java.util.logging.Logger.getLogger(VtnInsertaPelicula.class
+                    .getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(new Runnable()
+        {
+            public void run()
+            {
+                new VtnInsertaPelicula().setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAceptar;
+    private javax.swing.JButton btnAgregar;
+    private javax.swing.JButton btnCancelar;
+    private javax.swing.JComboBox<String> ciudad;
+    private javax.swing.JComboBox<String> complejo;
+    private javax.swing.JLabel etFondo;
+    private javax.swing.JLabel etNoFilas;
+    private javax.swing.JLabel etNoFilas1;
+    private javax.swing.JLabel etNoFilas2;
+    private javax.swing.JLabel etNoFilas3;
+    private javax.swing.JLabel etNoFilas4;
+    private javax.swing.JLabel etNoFilas5;
+    private com.toedter.calendar.JDateChooser fechaE;
+    private javax.swing.JComboBox<String> horariosComboBox;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPasswordField jPasswordField1;
+    private javax.swing.JTextField nombre;
+    private javax.swing.JPanel pnlS;
+    private javax.swing.JComboBox<String> sala;
+    private javax.swing.JSpinner selectorHora;
+    private javax.swing.JSpinner selectorMinuto;
+    private java.awt.TextArea textArea1;
+    // End of variables declaration//GEN-END:variables
+}
